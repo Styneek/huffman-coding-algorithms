@@ -1,0 +1,1 @@
+aby wlaczyc nalezy wpisac w terminalu ./huffman bedac w folderze algorytmy
