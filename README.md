@@ -12,6 +12,8 @@ A text file compressor in C. It builds a Huffman tree with its own priority queu
 
 On the included `sample.txt`, the file shrinks from 1,911 to 804 bytes, including the code table. Very small or random files can grow, because the table is stored with the data.
 
+<img src="docs/compression.png" alt="Compressing and restoring a file" width="560">
+
 ## Run it
 
 ```bash
