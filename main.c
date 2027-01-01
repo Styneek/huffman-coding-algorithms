@@ -62,6 +62,9 @@ void test_priority_queue() {
             int* removed = (int*)pq_remove(pq);
             if (removed) {
                 printf("Usunięto element: %d\n", *removed);
+                for (int i = 0; i < data_count; i++) {
+                    if (data_array[i] == removed) data_array[i] = NULL;
+                }
                 free(removed);
             } else {
                 printf("Kolejka jest pusta!\n");
@@ -131,9 +134,6 @@ void test_priority_queue() {
                     int* ptr = (int*)pq_remove(pq);
                     free(ptr);
                 }
-                for (int i = 0; i < data_count; i++) {
-                    if (data_array[i]) free(data_array[i]);
-                }
                 pq_destroy(pq);
                 
                 // Utworzenie nowej kolejki
@@ -167,9 +167,6 @@ void test_priority_queue() {
     while (!pq_is_empty(pq)) {
         int* ptr = (int*)pq_remove(pq);
         free(ptr);
-    }
-    for (int i = 0; i < data_count; i++) {
-        if (data_array[i]) free(data_array[i]);
     }
     pq_destroy(pq);
 }
